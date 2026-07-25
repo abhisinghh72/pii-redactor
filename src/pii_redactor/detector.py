@@ -2,6 +2,7 @@ import re
 import spacy
 
 from presidio_analyzer import AnalyzerEngine
+from presidio_analyzer.nlp_engine import NlpEngineProvider
 
 from .entities import Entity
 
@@ -10,8 +11,29 @@ class PiiDetector:
 
     def __init__(self):
 
-        self.analyzer = AnalyzerEngine()
+        # Configure Presidio to use the small spaCy model
+        configuration = {
+            "nlp_engine_name": "spacy",
+            "models": [
+                {
+                    "lang_code": "en",
+                    "model_name": "en_core_web_sm",
+                }
+            ],
+        }
 
+        provider = NlpEngineProvider(
+            nlp_configuration=configuration
+        )
+
+        nlp_engine = provider.create_engine()
+
+        self.analyzer = AnalyzerEngine(
+            nlp_engine=nlp_engine,
+            supported_languages=["en"],
+        )
+
+        # Separate spaCy pipeline for custom NER
         self.nlp = spacy.load("en_core_web_sm")
 
         # We'll let spaCy detect these instead of Presidio.
@@ -31,8 +53,6 @@ class PiiDetector:
             r"Highway|Hwy|Parkway|Pkwy)\b",
             re.IGNORECASE,
         )
-
-    # -----------------------------------------------------
 
     def _detect_presidio(self, text):
 
@@ -59,8 +79,6 @@ class PiiDetector:
             )
 
         return entities
-
-    # -----------------------------------------------------
 
     def _detect_spacy(self, text):
 
@@ -91,8 +109,6 @@ class PiiDetector:
 
         return entities
 
-    # -----------------------------------------------------
-
     def _detect_addresses(self, text):
 
         entities = []
@@ -109,8 +125,6 @@ class PiiDetector:
             )
 
         return entities
-
-    # -----------------------------------------------------
 
     def _remove_duplicates(self, entities):
 
@@ -131,8 +145,6 @@ class PiiDetector:
                 unique[key] = entity
 
         return list(unique.values())
-
-    # -----------------------------------------------------
 
     def _remove_overlaps(self, entities):
 
@@ -164,8 +176,6 @@ class PiiDetector:
         selected.sort(key=lambda e: e.start)
 
         return selected
-
-    # -----------------------------------------------------
 
     def detect(self, text):
 
