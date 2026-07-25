@@ -1,0 +1,373 @@
+[
+    {
+        "entity_type": "PERSON",
+        "start": 143,
+        "end": 151,
+        "text": "John Doe",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 189,
+        "end": 207,
+        "text": "john.doe@gmail.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 226,
+        "end": 236,
+        "text": "9876543210",
+        "verified": false
+    },
+    {
+        "entity_type": "DATE_TIME",
+        "start": 252,
+        "end": 262,
+        "text": "15/08/1999",
+        "verified": false
+    },
+    {
+        "entity_type": "LOCATION",
+        "start": 299,
+        "end": 305,
+        "text": "London",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 320,
+        "end": 340,
+        "text": "Google India Pvt Ltd",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 350,
+        "end": 360,
+        "text": "Jane Smith",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 376,
+        "end": 397,
+        "text": "jane.smith@google.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 417,
+        "end": 443,
+        "text": "Robert Doe",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 449,
+        "end": 459,
+        "text": "9988776655",
+        "verified": false
+    },
+    {
+        "entity_type": "DATE_TIME",
+        "start": 465,
+        "end": 475,
+        "text": "01/01/2020",
+        "verified": false
+    },
+    {
+        "entity_type": "LOCATION",
+        "start": 480,
+        "end": 487,
+        "text": "Berlin",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 490,
+        "end": 498,
+        "text": "Amazon Inc",
+        "verified": false
+    },
+    {
+        "entity_type": "IP_ADDRESS",
+        "start": 499,
+        "end": 512,
+        "text": "192.168.10.45",
+        "verified": false
+    },
+    {
+        "entity_type": "URL",
+        "start": 522,
+        "end": 544,
+        "text": "https://www.google.com",
+        "verified": false
+    },
+    {
+        "entity_type": "CREDIT_CARD",
+        "start": 581,
+        "end": 597,
+        "text": "4111111111111111",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 598,
+        "end": 601,
+        "text": "SSN",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 656,
+        "end": 671,
+        "text": "Michael Johnson",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 677,
+        "end": 698,
+        "text": "Microsoft Corporation",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 734,
+        "end": 745,
+        "text": "Emily Davis",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 749,
+        "end": 774,
+        "text": "emily.davis@microsoft.com",
+        "verified": false
+    },
+    {
+        "entity_type": "ADDRESS",
+        "start": 784,
+        "end": 861,
+        "text": "1600 Amphitheatre Parkway",
+        "verified": false
+    },
+    {
+        "entity_type": "LOCATION",
+        "start": 878,
+        "end": 888,
+        "text": "California",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 926,
+        "end": 937,
+        "text": "Alice Brown",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 945,
+        "end": 966,
+        "text": "alice.brown@yahoo.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 974,
+        "end": 988,
+        "text": "+91 9012345678",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 998,
+        "end": 1018,
+        "text": "Amazon India",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 1020,
+        "end": 1052,
+        "text": "https://www.amazon.in",
+        "verified": false
+    },
+    {
+        "entity_type": "IP_ADDRESS",
+        "start": 1054,
+        "end": 1065,
+        "text": "10.10.20.30",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1110,
+        "end": 1122,
+        "text": "Rahul Sharma",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1137,
+        "end": 1157,
+        "text": "rahul.sharma@tcs.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 1172,
+        "end": 1186,
+        "text": "+91 8877665544",
+        "verified": false
+    },
+    {
+        "entity_type": "ADDRESS",
+        "start": 1247,
+        "end": 1264,
+        "text": "12 Residency Road",
+        "verified": false
+    },
+    {
+        "entity_type": "LOCATION",
+        "start": 1266,
+        "end": 1275,
+        "text": "Bengaluru",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 1277,
+        "end": 1300,
+        "text": "Karnataka",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1312,
+        "end": 1325,
+        "text": "Sophia Wilson",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1343,
+        "end": 1368,
+        "text": "sophia.wilson@company.org",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 1386,
+        "end": 1400,
+        "text": "+91 9765432101",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 1410,
+        "end": 1433,
+        "text": "Infosys Limited",
+        "verified": false
+    },
+    {
+        "entity_type": "URL",
+        "start": 1435,
+        "end": 1458,
+        "text": "https://www.infosys.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1488,
+        "end": 1500,
+        "text": "David Miller",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1508,
+        "end": 1532,
+        "text": "david.miller@support.net",
+        "verified": false
+    },
+    {
+        "entity_type": "PHONE_NUMBER",
+        "start": 1540,
+        "end": 1554,
+        "text": "+91 9090909090",
+        "verified": false
+    },
+    {
+        "entity_type": "IP_ADDRESS",
+        "start": 1566,
+        "end": 1577,
+        "text": "172.16.15.1",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1634,
+        "end": 1649,
+        "text": "Email Addresses",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1779,
+        "end": 1790,
+        "text": "Chris Evans",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1791,
+        "end": 1811,
+        "text": "chris.evans@test.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1833,
+        "end": 1846,
+        "text": "Olivia Martin",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1847,
+        "end": 1869,
+        "text": "olivia.martin@test.com",
+        "verified": false
+    },
+    {
+        "entity_type": "PERSON",
+        "start": 1892,
+        "end": 1903,
+        "text": "Ethan Clark",
+        "verified": false
+    },
+    {
+        "entity_type": "EMAIL_ADDRESS",
+        "start": 1904,
+        "end": 1924,
+        "text": "ethan.clark@test.com",
+        "verified": false
+    },
+    {
+        "entity_type": "DATE_TIME",
+        "start": 1929,
+        "end": 1939,
+        "text": "9456123789",
+        "verified": false
+    },
+    {
+        "entity_type": "ORGANIZATION",
+        "start": 1940,
+        "end": 1943,
+        "text": "IBM",
+        "verified": false
+    }
+]
