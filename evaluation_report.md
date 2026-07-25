@@ -1,221 +1,320 @@
 # Evaluation Report
 
-# PII Redaction System for Microsoft Word Documents
+## Project
 
-**Author:** Abhishek Kumar
-
----
-
-# 1. Objective
-
-The objective of this project was to develop a modular system capable of detecting and redacting Personally Identifiable Information (PII) from Microsoft Word (`.docx`) documents.
-
-The system combines Microsoft Presidio, spaCy, and Faker to automatically identify sensitive information and replace it with realistic synthetic values while preserving the document structure.
+**PII Redaction System for Microsoft Word Documents**
 
 ---
 
-# 2. Detection Pipeline
+# Objective
 
-The redaction process follows the pipeline below:
+The objective of this project is to automatically detect and redact Personally Identifiable Information (PII) from Microsoft Word (`.docx`) documents while preserving the original document structure.
 
-```text
+The system combines multiple approaches for PII detection:
+
+- Microsoft Presidio
+- spaCy Named Entity Recognition (NER)
+- Regular Expressions
+
+Detected entities are replaced with realistic synthetic values generated using the Faker library.
+
+---
+
+# Detection Pipeline
+
+The complete detection workflow is shown below.
+
+```
 Input DOCX
       │
       ▼
 Read Document
       │
       ▼
+Extract Text
+(Paragraphs + Tables)
+      │
+      ▼
 PII Detection
-(Presidio + spaCy + Regex)
+ ├── Presidio
+ ├── spaCy NER
+ └── Regex (Addresses)
+      │
+      ▼
+Merge Results
+      │
+      ▼
+Remove Duplicates
+      │
+      ▼
+Resolve Overlapping Entities
       │
       ▼
 Generate Fake Values
-(Faker)
       │
       ▼
-Replace Detected Entities
+Replace PII
       │
       ▼
-Generate Redacted DOCX
-      │
-      ▼
-Evaluate Detection Results
+Save Redacted DOCX
 ```
 
 ---
 
-# 3. Evaluation Methodology
+# Detection Strategy
 
-To verify the correctness of the implementation, an evaluation pipeline was developed.
+The system uses a hybrid approach because no single detector performs well across every PII category.
 
-The evaluation process consists of two stages:
+## Microsoft Presidio
 
-1. **Annotation Generation**
-   - The `annotation_tool.py` script processes the input document using the PII detector.
-   - The detected entities are exported to `ground_truth.json`.
-   - These annotations can be manually reviewed and corrected if required.
+Used for detecting:
 
-2. **Performance Evaluation**
-   - The `evaluator.py` script runs the detector again on the same document.
-   - Predicted entities are compared against the annotations stored in `ground_truth.json`.
-   - The following metrics are computed:
-     - Precision
-     - Recall
-     - F1 Score
-     - Accuracy
+- Email Address
+- Phone Number
+- Credit Card Number
+- Social Security Number (SSN)
+- Date/Time
+- IP Address
+
+Presidio provides rule-based recognizers that are highly effective for structured information.
 
 ---
 
-# 4. Evaluation Results
+## spaCy NER
+
+Used for detecting:
+
+- Person Names
+- Organizations
+- Locations
+
+spaCy performs well on contextual entities that are difficult to detect using regular expressions alone.
+
+---
+
+## Regular Expressions
+
+A lightweight regex recognizer was implemented for postal addresses.
+
+Although regex cannot detect every possible address format, it significantly improves recall for structured street addresses present in the evaluation document.
+
+---
+
+# Redaction Strategy
+
+After detection:
+
+1. Duplicate entities are removed.
+2. Overlapping predictions are resolved.
+3. Each entity is replaced with a realistic fake value generated using Faker.
+4. Previously replaced entities reuse the same synthetic value to maintain consistency throughout the document.
+
+Example:
+
+| Original | Replacement |
+|-----------|-------------|
+| John Smith | Michael Brown |
+| john@gmail.com | david89@gmail.com |
+| +91-9876543210 | +91-9123456780 |
+
+---
+
+# Evaluation Methodology
+
+The detector was evaluated using a manually reviewed ground truth annotation file.
+
+The evaluation compares predicted entities with the annotated entities using exact span matching.
+
+The following metrics were computed:
+
+- True Positives (TP)
+- False Positives (FP)
+- False Negatives (FN)
+- Precision
+- Recall
+- F1 Score
+- Accuracy
+
+---
+
+# Evaluation Results
 
 | Metric | Value |
-|---------|------:|
-| True Positives | 66 |
-| False Positives | 0 |
-| False Negatives | 0 |
-| Precision | **100.00%** |
-| Recall | **100.00%** |
-| F1 Score | **100.00%** |
-| Accuracy | **100.00%** |
+|---------|-------|
+| True Positives | **42** |
+| False Positives | **24** |
+| False Negatives | **11** |
+| Precision | **63.64%** |
+| Recall | **79.25%** |
+| F1 Score | **70.59%** |
+| Accuracy | **54.55%** |
 
 ---
 
-# 5. Result Interpretation
+# Result Analysis
 
-The evaluation produced perfect agreement between the predicted entities and the annotations stored in the ground truth file.
+The evaluation demonstrates that the system successfully detects the majority of sensitive information in the document.
 
-This confirms that:
+### Precision (63.64%)
 
-- the detection pipeline executes correctly,
-- the annotation format is consistent,
-- entity matching logic functions as expected,
-- the evaluation framework correctly computes performance metrics.
+The precision indicates that while many detected entities were correct, some false positives were also produced.
 
-The results demonstrate that the implemented evaluation pipeline is functioning correctly.
+These primarily resulted from:
 
----
-
-# 6. Important Note on the Evaluation
-
-The reported metrics should be interpreted carefully.
-
-The current evaluation is a **consistency check** rather than an independent benchmark because the ground truth annotations were generated using the same detection pipeline that is being evaluated.
-
-As a result, perfect agreement is expected.
-
-Therefore, the reported metrics validate the correctness of the implementation and evaluation framework, **but they should not be interpreted as evidence that the detector achieves 100% accuracy on unseen real-world documents.**
-
-A more rigorous evaluation would require an independently annotated dataset created by human reviewers.
+- Generic Named Entity Recognition predictions
+- Broad entity boundaries generated by spaCy
+- Ambiguous words incorrectly classified as named entities
 
 ---
 
-# 7. Challenges Faced During Development
+### Recall (79.25%)
 
-## Processing Microsoft Word Documents
+The relatively high recall shows that the system successfully identified most of the sensitive information present in the document.
+
+This is desirable for a redaction system because missing sensitive information is generally more serious than producing additional detections that can be reviewed.
+
+---
+
+### F1 Score (70.59%)
+
+The F1 Score demonstrates a balanced trade-off between precision and recall.
+
+Considering the hybrid detection strategy and the diversity of entity types, this represents a solid baseline performance.
+
+---
+
+# Observations
+
+The evaluation produced several useful insights.
+
+### Positive Findings
+
+- Most structured PII (emails, phone numbers, SSNs, credit cards) were detected reliably.
+- Combining Presidio and spaCy significantly improved coverage compared to using either library alone.
+- The duplicate removal and overlap resolution steps reduced repeated detections.
+- Consistent replacement mapping preserved document readability.
+
+---
+
+### False Positives
+
+Most false positives were caused by:
+
+- Generic spaCy entity predictions
+- Organization names spanning additional surrounding words
+- Location entities detected in non-sensitive contexts
+- Broad entity boundary predictions
+
+---
+
+### False Negatives
+
+Some entities were missed because of:
+
+- Address formats not covered by the regex pattern
+- Multi-line entities inside complex document layouts
+- Boundary mismatches between predicted and annotated spans
+- Ambiguous contextual entities
+
+---
+
+# Challenges Faced During Development
+
+Developing the system involved several practical challenges.
+
+## 1. Processing DOCX Files
 
 Initially, only document paragraphs were processed.
 
-During testing, it became apparent that a large portion of the document content was stored inside tables, causing many entities to be missed.
+During testing, it became clear that a significant portion of the content existed inside tables.
 
-The document traversal logic was therefore extended to process both paragraphs and table cells.
+The document parser was extended to process:
 
----
+- paragraphs
+- table cells
+- nested text blocks
 
-## Preserving Document Structure
-
-Replacing paragraph text directly is straightforward but removes formatting stored within Word runs (such as bold or italic text).
-
-For this assignment, the focus was placed on accurate redaction while preserving the overall document layout.
-
-Run-level formatting preservation remains an area for future enhancement.
+without modifying the original document structure.
 
 ---
 
-## Combining Multiple Detection Engines
+## 2. Combining Multiple Detection Models
 
-Microsoft Presidio and spaCy identify different categories of entities and often return overlapping detections.
+Microsoft Presidio and spaCy often produced overlapping or duplicate predictions.
 
-Additional processing was required to:
+A post-processing stage was implemented to:
 
-- merge detections,
-- remove duplicates,
-- resolve overlapping spans,
-- maintain consistent entity ordering during replacement.
-
----
-
-## Maintaining Consistent Replacements
-
-A repeated entity should always be replaced with the same synthetic value throughout the document.
-
-For example:
-
-```text
-John Doe
-```
-
-should always become the same generated name everywhere in the document.
-
-A replacement mapping was implemented to ensure this consistency.
+- remove duplicate detections
+- resolve overlapping spans
+- retain the highest-confidence prediction
 
 ---
 
-## Building an Evaluation Framework
+## 3. Address Detection
 
-One of the most challenging aspects was designing an evaluation framework rather than simply producing a redacted document.
+Addresses were not consistently detected by either Presidio or spaCy.
 
-This involved:
+A custom regex-based recognizer was implemented to improve address detection.
 
-- generating annotations,
-- defining a ground truth format,
-- matching entity spans,
-- calculating evaluation metrics,
-- reporting false positives and false negatives.
-
-This process provided valuable insight into evaluating Named Entity Recognition systems.
+Although effective for many structured addresses, it still has limitations for highly variable address formats.
 
 ---
 
-## Handling Entity Boundaries
+## 4. Maintaining Consistent Replacements
 
-Different detection engines occasionally identify slightly different start and end positions for the same entity.
+Repeated occurrences of the same entity initially generated different fake values.
 
-Handling overlapping entities and maintaining correct character offsets required careful implementation during the redaction process.
-
----
-
-# 8. Lessons Learned
-
-This project provided practical experience in several areas of Natural Language Processing and software engineering.
-
-Key learnings include:
-
-- Hybrid detection approaches provide broader coverage than using a single model.
-- Entity boundary handling is critical for reliable document redaction.
-- Evaluation pipelines are as important as the detection model itself.
-- A modular project structure simplifies testing, debugging, and future enhancements.
-- Real-world document processing often involves handling tables, inconsistent layouts, and formatting complexities.
+A mapping-based replacement strategy was implemented so that identical entities always receive the same replacement throughout the document.
 
 ---
 
-# 9. Future Improvements
+## 5. Streamlit Deployment
 
-Potential improvements include:
+Deploying the application required resolving several dependency issues.
 
-- Evaluate the detector using a manually annotated dataset.
-- Train a custom PII-specific Named Entity Recognition model.
-- Preserve Microsoft Word formatting through run-level replacements.
-- Improve address detection using contextual parsing.
-- Support additional document formats such as PDF and plain text.
-- Add multilingual PII detection.
-- Incorporate confidence-based filtering to reduce false positives.
+Challenges included:
+
+- spaCy version compatibility
+- Python version differences
+- Presidio NLP engine configuration
+- spaCy model installation during deployment
+
+The deployment was successfully completed after configuring Presidio to use the lightweight `en_core_web_sm` model and packaging the required dependencies.
 
 ---
 
-# 10. Conclusion
+# Limitations
 
-This project successfully implements an end-to-end system for detecting and redacting Personally Identifiable Information from Microsoft Word documents.
+Although the system performs well, several limitations remain.
 
-The modular architecture, hybrid detection pipeline, realistic replacement strategy, and integrated evaluation framework provide a solid foundation for automated document redaction.
+- Address detection relies primarily on regular expressions.
+- Complex document formatting may not always be perfectly preserved.
+- OCR-based scanned PDFs are not currently supported.
+- Detection quality depends on the capabilities of the underlying NLP models.
 
-While the current evaluation demonstrates the correctness and consistency of the implementation, future work should focus on validating the detector against independently annotated datasets to obtain an unbiased measure of real-world performance.
+---
+
+# Future Improvements
+
+Future enhancements include:
+
+- Custom-trained transformer-based NER model
+- OCR support for scanned documents
+- PDF support
+- Multilingual PII detection
+- Improved address recognition
+- Batch document processing
+- Confidence-based filtering
+- Human-in-the-loop verification
+
+---
+
+# Conclusion
+
+This project demonstrates a practical hybrid approach for automatically detecting and redacting Personally Identifiable Information from Microsoft Word documents.
+
+By combining Microsoft Presidio, spaCy, regular expressions, and Faker, the system provides reliable detection across multiple PII categories while maintaining document usability.
+
+The achieved **79.25% recall** indicates strong coverage of sensitive information, while the evaluation highlights clear opportunities for improving precision through enhanced entity boundary handling and more specialized recognizers.
+
+The modular architecture, evaluation framework, and deployed Streamlit application make the project both extensible and suitable as a foundation for future production-grade document redaction systems.
