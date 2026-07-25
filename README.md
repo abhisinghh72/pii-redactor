@@ -1,71 +1,72 @@
-# PII Redaction System for Microsoft Word Documents
+# 🛡️ PII Redaction System
 
-A modular Python application that automatically detects and redacts **Personally Identifiable Information (PII)** from Microsoft Word (`.docx`) documents.
+A modular Python application that detects and redacts Personally Identifiable Information (PII) from Microsoft Word (`.docx`) documents using **Microsoft Presidio**, **spaCy**, and **Faker**.
 
-The system combines **Microsoft Presidio**, **spaCy**, and **Faker** to identify sensitive information and replace it with realistic synthetic values while preserving the overall document structure.
-
-The project also includes an evaluation pipeline that measures detection performance using **Precision**, **Recall**, and **F1 Score**.
+The system automatically identifies sensitive information and replaces it with realistic fake values while preserving the original document structure.
 
 ---
 
-## Features
+## 🌐 Live Demo
 
-- Hybrid PII detection using **Microsoft Presidio** and **spaCy**
-- Detects multiple categories of Personally Identifiable Information
-- Replaces detected entities with realistic fake values using **Faker**
-- Maintains consistent replacements for repeated entities
-- Preserves the overall structure of Microsoft Word documents
-- Generates a fully redacted `.docx` file
-- Includes an evaluation pipeline with Precision, Recall, and F1 Score
-- Modular and extensible project architecture
+**Try the application here:**
+
+🔗 **https://pii-redactor-e7r6kyjavcggn3zjjgaxe9.streamlit.app/**
 
 ---
 
-## Technologies Used
+## ✨ Features
 
-- Python 3.11
+- Detects multiple types of Personally Identifiable Information (PII)
+- Replaces detected PII with realistic synthetic values
+- Preserves the original DOCX document structure
+- Hybrid detection using Microsoft Presidio and spaCy
+- Consistent replacement of repeated entities
+- Interactive Streamlit web application
+- Modular and extensible project structure
+- Evaluation pipeline for measuring detection performance
+
+---
+
+## 📌 Supported PII Types
+
+| Entity Type | Detection Method |
+|-------------|------------------|
+| Person Name | spaCy |
+| Organization | spaCy |
+| Location | spaCy |
+| Email Address | Presidio |
+| Phone Number | Presidio |
+| Credit Card Number | Presidio |
+| Social Security Number (SSN) | Presidio |
+| IP Address | Presidio |
+| Date/Time | Presidio |
+| Postal Address | Regular Expression |
+
+---
+
+## 🛠️ Technologies Used
+
+- Python 3.11+
 - Microsoft Presidio
 - spaCy
 - Faker
 - python-docx
-- Regular Expressions (Regex)
+- Streamlit
+- Regular Expressions
 
 ---
 
-## Supported PII Types
-
-| Entity Type | Detection Method |
-|--------------|------------------|
-| Person Name | spaCy |
-| Organization | spaCy |
-| Location | spaCy |
-| Email Address | Microsoft Presidio |
-| Phone Number | Microsoft Presidio |
-| Credit Card Number | Microsoft Presidio |
-| Social Security Number (SSN) | Microsoft Presidio |
-| IP Address | Microsoft Presidio |
-| URL | Microsoft Presidio |
-| Date / Time | Microsoft Presidio |
-| Postal Address | Custom Regular Expression |
-
----
-
-## Project Structure
+## 📂 Project Structure
 
 ```text
 pii-redactor/
 │
 ├── input/
-│   └── Red Herring Prospectus.docx
-│
 ├── output/
-│   └── redacted.docx
-│
 ├── evaluation/
-│   ├── sample.docx
-│   ├── ground_truth.json
 │   ├── annotation_tool.py
 │   ├── evaluator.py
+│   ├── ground_truth.json
 │   └── results.json
 │
 ├── src/
@@ -75,207 +76,166 @@ pii-redactor/
 │       ├── redactor.py
 │       ├── document_utils.py
 │       ├── entities.py
-│       ├── metrics.py
-│       ├── report.py
-│       └── utils.py
+│       └── metrics.py
 │
+├── streamlit_app.py
 ├── main.py
 ├── requirements.txt
-├── README.md
-└── evaluation_report.md
+└── README.md
 ```
 
 ---
 
-## Installation
+## ⚙️ Installation
 
-### Clone the repository
+Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/pii-redactor.git
+git clone https://github.com/abhisinghh72/pii-redactor.git
 cd pii-redactor
 ```
 
-### Create a virtual environment (Optional)
-
-Using Conda:
-
-```bash
-conda create -n pii-redactor python=3.11
-conda activate pii-redactor
-```
-
-Or using venv:
+Create a virtual environment (recommended):
 
 ```bash
 python -m venv venv
+```
 
-# Windows
+Activate it:
+
+### Windows
+
+```bash
 venv\Scripts\activate
+```
 
-# macOS/Linux
+### macOS / Linux
+
+```bash
 source venv/bin/activate
 ```
 
-### Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Download the spaCy language model
+---
+
+## 🚀 Running the Streamlit App
+
+Start the web application:
 
 ```bash
-python -m spacy download en_core_web_sm
+streamlit run streamlit_app.py
+```
+
+The application will be available at:
+
+```
+http://localhost:8501
 ```
 
 ---
 
-## Usage
-
-### Redact a Microsoft Word document
+## 💻 Running from the Command Line
 
 ```bash
 python main.py
 ```
 
-By default, the application reads the input document from:
+Input documents should be placed inside the `input/` directory.
 
-```text
-input/Red Herring Prospectus.docx
+The redacted document will be saved to the `output/` directory.
+
+---
+
+## 🔄 Workflow
+
 ```
-
-and saves the redacted document to:
-
-```text
-output/redacted.docx
-```
-
-To process a different document:
-
-```bash
-python main.py --input "input/sample.docx" --output "output/sample_redacted.docx"
+Input DOCX
+      │
+      ▼
+Read Document
+      │
+      ▼
+Detect PII
+(Presidio + spaCy + Regex)
+      │
+      ▼
+Generate Fake Replacements
+      │
+      ▼
+Redact Document
+      │
+      ▼
+Save Redacted DOCX
+      │
+      ▼
+Evaluation
 ```
 
 ---
 
-## Evaluation
+## 📊 Evaluation
 
-Generate the initial ground truth annotations:
+The project includes an evaluation framework for measuring detection performance.
 
-```bash
-python -m evaluation.annotation_tool
-```
+Metrics include:
 
-Run the evaluator:
+- Precision
+- Recall
+- F1 Score
+- Accuracy
 
-```bash
-python -m evaluation.evaluator
-```
-
-Example output:
-
-```text
-============================================================
-PII DETECTOR EVALUATION
-============================================================
-True Positives  : 42
-False Positives : 24
-False Negatives : 6
-------------------------------------------------------------
-Precision : 0.6364
-Recall    : 0.8750
-F1 Score  : 0.7368
-Accuracy  : 0.5833
-============================================================
-```
-
-Detailed evaluation results are saved to:
-
-```text
-evaluation/results.json
-```
-
-A detailed discussion of the evaluation is available in:
-
-```text
-evaluation_report.md
-```
+The evaluation utilities are located inside the `evaluation/` directory.
 
 ---
 
-## Workflow
+## 📷 Streamlit Application
 
-```text
-            Input DOCX
-                 │
-                 ▼
-      Read Word Document
-                 │
-                 ▼
-      Detect PII Entities
-    (Presidio + spaCy)
-                 │
-                 ▼
- Generate Fake Replacements
-          (Faker)
-                 │
-                 ▼
- Replace Original Values
-                 │
-                 ▼
-     Save Redacted DOCX
-                 │
-                 ▼
-    Evaluate Performance
- (Precision • Recall • F1)
-```
+The web interface allows users to:
+
+- Upload a DOCX document
+- Automatically detect sensitive information
+- Redact the document
+- Download the redacted version
+- View the number of detected entities
+- View processing statistics
 
 ---
 
-## Limitations
+## ⚠️ Limitations
 
-- Uses the generic spaCy English NER model rather than a domain-specific PII model.
-- Address detection relies primarily on regular expressions.
-- Some entity boundaries may extend across multiple lines.
-- Paragraph-level replacement does not preserve character-level formatting inside Microsoft Word runs.
-- Detection quality depends on the accuracy of the underlying NLP models.
-
----
-
-## Future Improvements
-
-- Train a custom Named Entity Recognition model for PII.
-- Improve address detection using contextual parsing.
-- Preserve formatting using run-level replacements.
-- Reduce false positives through confidence-score filtering.
-- Extend support to PDF and plain text documents.
-- Add multilingual PII detection.
+- Supports only Microsoft Word (`.docx`) files.
+- Address detection is based on regular expressions and may not capture every address format.
+- Detection accuracy depends on the capabilities of Microsoft Presidio and spaCy.
+- Complex document formatting inside individual text runs may not always be perfectly preserved.
 
 ---
 
-## Sample Output
+## 🔮 Future Improvements
 
-After running the application:
-
-- Original document remains unchanged.
-- A fully redacted Microsoft Word document is generated.
-- All detected PII is replaced with realistic synthetic values.
-- Evaluation metrics are generated for performance analysis.
-
----
-
-## Acknowledgements
-
-This project makes use of the following open-source libraries:
-
-- Microsoft Presidio
-- spaCy
-- Faker
-- python-docx
+- PDF support
+- OCR for scanned documents
+- Custom-trained NER model
+- Multilingual PII detection
+- Improved address detection
+- Batch document processing
+- User authentication and cloud storage integration
 
 ---
 
-## License
+## 👨‍💻 Author
 
-This project was developed as part of the **Scaler AI Labs Assignment** and is intended for educational purposes.
+**Abhishek Kumar**
+
+B.Tech, Computational Mathematics 
+National Institute of Technology Agartala
+
+---
+
+## 📄 License
+
+This project was developed as part of the Scaler AI Labs Assignment and is intended for educational purposes.
